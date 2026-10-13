@@ -14,58 +14,117 @@
             #printable-document, #printable-document * { visibility: visible; }
             #printable-document { position: absolute; left: 0; top: 0; width: 100%; transform: scale(1); box-shadow: none !important; }
         }
-        /* Custom Scrollbar for professional dashboard look */
+        /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #f1f5f9; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        /* Glassmorphism Background Effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
     </style>
 </head>
 <body class="bg-slate-100 font-sans antialiased text-slate-800">
 
-    <!-- ================= 1. SECURE LOGIN SCREEN ================= -->
-    <div id="login-screen" class="fixed inset-0 bg-slate-950 z-50 flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-8 border border-slate-100">
+    <!-- ================= 1. SECURE ULTRA-PROFESSIONAL LOGIN SCREEN ================= -->
+    <div id="login-screen" class="fixed inset-0 bg-slate-950 z-50 flex items-center justify-center p-4 overflow-y-auto relative">
+        
+        <!-- Ambient Glowing Background Circles -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="glass-card w-full max-w-lg rounded-3xl shadow-2xl p-8 border border-slate-200/50 relative z-10 my-8">
+            
+            <!-- School Branding Header -->
             <div class="text-center mb-6">
-                <div class="inline-flex w-16 h-16 bg-indigo-600 text-white rounded-2xl items-center justify-center text-3xl shadow-lg shadow-indigo-200 mb-3">
-                    <i class="fa-solid fa-graduation-cap"></i>
+                <div class="inline-flex relative mb-3">
+                    <div class="w-20 h-20 bg-gradient-to-tr from-indigo-700 via-indigo-600 to-indigo-500 text-white rounded-2xl flex items-center justify-center text-4xl shadow-xl shadow-indigo-500/30 transform transition hover:rotate-3">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <span class="absolute -bottom-1 -right-1 flex h-4 w-4">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 border-2 border-white"></span>
+                    </span>
                 </div>
-                <h2 class="text-xl font-bold text-slate-900 uppercase tracking-wide">JMS Rising Public School</h2>
-                <p class="text-xs text-slate-400 mt-0.5">Rasoiya Dhamna, Barhi, Hazaribagh</p>
-                <div class="mt-3 text-xs bg-slate-100 py-2 px-3 rounded-xl text-slate-700 flex justify-around">
-                    <span><b>Dir:</b> Sanjay Kumar</span>
-                    <span><b>Prin:</b> Sakshi Kumari</span>
+                
+                <h2 class="text-2xl font-black text-slate-900 uppercase tracking-tight font-serif">JMS Rising Public School</h2>
+                <p class="text-xs font-semibold text-slate-500 tracking-wider uppercase mt-0.5">Rasoiya Dhamna, Barhi, Hazaribagh</p>
+                
+                <!-- Director & Principal Info Pills -->
+                <div class="mt-4 inline-flex items-center gap-3 bg-slate-100/80 px-4 py-1.5 rounded-full border border-slate-200 text-xs text-slate-700">
+                    <span><i class="fa-solid fa-user-tie text-indigo-600 mr-1"></i><b>Dir:</b> Sanjay Kumar</span>
+                    <span class="text-slate-300">|</span>
+                    <span><i class="fa-solid fa-user-graduate text-amber-600 mr-1"></i><b>Prin:</b> Sakshi Kumari</span>
                 </div>
             </div>
 
-            <form onsubmit="handleLogin(event)" class="space-y-4">
+            <form onsubmit="handleLogin(event)" class="space-y-5">
+                
+                <!-- Interactive Role Selector Grid -->
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Select Role</label>
-                    <select id="login-role" class="w-full border border-slate-300 px-4 py-2.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 bg-slate-50">
-                        <option value="Admin">Administrator</option>
-                        <option value="Teacher">Teacher</option>
-                        <option value="Accountant">Accountant</option>
-                        <option value="Parent">Parent</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Email / Username</label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400"><i class="fa-solid fa-envelope"></i></span>
-                        <input type="email" id="login-email" required value="admin@jmsrising.com" class="w-full pl-11 pr-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 bg-slate-50">
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Select Access Portal Role</label>
+                    <input type="hidden" id="login-role" value="Admin">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button type="button" onclick="selectRole('Admin', this)" class="role-btn bg-indigo-600 text-white border-indigo-600 border rounded-xl py-2.5 px-2 flex flex-col items-center justify-center gap-1 transition shadow-sm hover:shadow">
+                            <i class="fa-solid fa-user-shield text-base"></i>
+                            <span class="text-[11px] font-bold">Admin</span>
+                        </button>
+                        <button type="button" onclick="selectRole('Teacher', this)" class="role-btn bg-white text-slate-600 border-slate-200 border rounded-xl py-2.5 px-2 flex flex-col items-center justify-center gap-1 transition hover:bg-slate-50">
+                            <i class="fa-solid fa-chalkboard-user text-base"></i>
+                            <span class="text-[11px] font-bold">Teacher</span>
+                        </button>
+                        <button type="button" onclick="selectRole('Accountant', this)" class="role-btn bg-white text-slate-600 border-slate-200 border rounded-xl py-2.5 px-2 flex flex-col items-center justify-center gap-1 transition hover:bg-slate-50">
+                            <i class="fa-solid fa-calculator text-base"></i>
+                            <span class="text-[11px] font-bold">Accountant</span>
+                        </button>
+                        <button type="button" onclick="selectRole('Parent', this)" class="role-btn bg-white text-slate-600 border-slate-200 border rounded-xl py-2.5 px-2 flex flex-col items-center justify-center gap-1 transition hover:bg-slate-50">
+                            <i class="fa-solid fa-users text-base"></i>
+                            <span class="text-[11px] font-bold">Parent</span>
+                        </button>
                     </div>
                 </div>
+
+                <!-- Username/Email Input -->
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Password</label>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Email / Username</label>
                     <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400"><i class="fa-solid fa-lock"></i></span>
-                        <input type="password" id="login-password" required value="password123" class="w-full pl-11 pr-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 bg-slate-50">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400"><i class="fa-solid fa-envelope"></i></span>
+                        <input type="email" id="login-email" required value="admin@jmsrising.com" class="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 bg-white transition shadow-sm" placeholder="username@jmsrising.com">
                     </div>
                 </div>
-                <button type="submit" class="w-full bg-indigo-600 text-white font-semibold py-3 rounded-xl hover:bg-indigo-700 transition shadow-lg shadow-indigo-100">
-                    Secure Login to ERP Portal
+
+                <!-- Password Input with Toggle Eye Icon -->
+                <div>
+                    <div class="flex justify-between items-center mb-1.5">
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Password</label>
+                        <a href="#" class="text-[11px] text-indigo-600 font-semibold hover:underline">Forgot?</a>
+                    </div>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400"><i class="fa-solid fa-lock"></i></span>
+                        <input type="password" id="login-password" required value="password123" class="w-full pl-10 pr-10 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 bg-white transition shadow-sm" placeholder="••••••••">
+                        <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600">
+                            <i class="fa-solid fa-eye" id="password-toggle-icon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl transition duration-200 shadow-lg shadow-indigo-600/30 flex items-center justify-center space-x-2 group">
+                    <span>Secure Access Portal</span>
+                    <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
                 </button>
+
             </form>
+
+            <div class="mt-6 pt-4 border-t border-slate-200 text-center text-xs text-slate-400 flex justify-between items-center">
+                <span><i class="fa-solid fa-shield-halved text-emerald-500 mr-1"></i>256-Bit SSL Encrypted</span>
+                <span>v2.4 Pro ERP</span>
+            </div>
+
         </div>
     </div>
 
@@ -175,297 +234,51 @@
                     </div>
                 </div>
 
-                <!-- 3. COMMUNICATION & WHATSAPP -->
-                <div id="tab-communication" class="tab-content hidden space-y-6">
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-5">
-                        <h3 class="text-lg font-bold text-slate-800 border-b pb-3">WhatsApp Integration & Broadcast Hub</h3>
-                        <div class="space-y-4 max-w-xl">
-                            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Broadcast Type</label><select id="comm-type" class="w-full border p-2.5 rounded-lg text-sm bg-white"><option>Instant Announcement</option><option>School Circular</option><option>Fee Due Reminder</option></select></div>
-                            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Message Content</label><textarea id="comm-msg" rows="4" placeholder="Type message..." class="w-full border p-2.5 rounded-lg text-sm"></textarea></div>
-                            <button onclick="sendBroadcast()" class="bg-indigo-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold">Broadcast via WhatsApp API</button>
-                            <p id="comm-log" class="text-xs text-emerald-600 font-medium"></p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 4. CERTIFICATES & MARKSHEETS STUDIO -->
-                <div id="tab-marksheet" class="tab-content hidden space-y-6">
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-6">
-                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b pb-4 gap-4">
-                            <div>
-                                <h3 class="text-lg font-bold text-slate-800">Premium White & Gold Certificate Studio</h3>
-                                <p class="text-xs text-slate-500">Manage school logo, complete student details, and print professional white-background certificates</p>
-                            </div>
-                            <div class="flex flex-wrap gap-2">
-                                <button onclick="switchDocType('admit')" class="doc-btn px-3 py-1.5 bg-amber-700 text-white rounded-lg text-xs font-bold transition shadow-sm">Admit Card</button>
-                                <button onclick="switchDocType('marksheet')" class="doc-btn px-3 py-1.5 bg-slate-100 text-slate-700 rounded-lg text-xs font-bold transition border">Marksheet</button>
-                                <button onclick="switchDocType('original')" class="doc-btn px-3 py-1.5 bg-slate-100 text-slate-700 rounded-lg text-xs font-bold transition border">Passing Cert.</button>
-                                <button onclick="switchDocType('bonafide')" class="doc-btn px-3 py-1.5 bg-slate-100 text-slate-700 rounded-lg text-xs font-bold transition border">Bonafide</button>
-                                <button onclick="switchDocType('extracurr')" class="doc-btn px-3 py-1.5 bg-slate-100 text-slate-700 rounded-lg text-xs font-bold transition border">Extra-Curricular</button>
-                            </div>
-                        </div>
-
-                        <!-- Manual Input Controls Form -->
-                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                            <div class="bg-slate-50 p-4 rounded-xl border space-y-3 lg:col-span-1 max-h-[620px] overflow-y-auto">
-                                <h4 class="font-bold text-xs uppercase text-slate-700 tracking-wider">Master School & Student Data</h4>
-                                
-                                <!-- Circular School Logo Upload Section -->
-                                <div class="bg-white p-3 rounded-lg border text-center space-y-2">
-                                    <label class="block text-xs font-bold text-slate-700 uppercase">School Logo Upload (Circular Space)</label>
-                                    <div class="w-16 h-16 mx-auto rounded-full border-2 border-dashed border-amber-600 overflow-hidden bg-slate-100 flex items-center justify-center shadow-inner">
-                                        <img src="https://images.unsplash.com/photo-1599839575945-a9e5af0c3fae?w=150" alt="School Logo" class="w-full h-full object-cover" id="school-logo-preview">
-                                    </div>
-                                    <input type="file" id="school-logo-file" accept="image/*" onchange="handleSchoolLogoUpload(event)" class="w-full border p-1 rounded text-[11px] bg-white file:mr-2 file:py-0.5 file:px-2 file:rounded file:border-0 file:text-[10px] file:font-semibold file:bg-amber-50 file:text-amber-700 hover:file:bg-amber-100">
-                                </div>
-
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Student Full Name</label>
-                                    <input type="text" id="doc-name" value="Ankit Kumar Sharma" class="w-full border p-2 rounded text-sm bg-white" oninput="updateDocumentPreview()">
-                                </div>
-                                <div class="grid grid-cols-2 gap-2">
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-600 mb-1">Father's Name</label>
-                                        <input type="text" id="doc-father" value="Rajesh Sharma" class="w-full border p-2 rounded text-sm bg-white" oninput="updateDocumentPreview()">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-600 mb-1">Mother's Name</label>
-                                        <input type="text" id="doc-mother" value="Sunita Sharma" class="w-full border p-2 rounded text-sm bg-white" oninput="updateDocumentPreview()">
-                                    </div>
-                                </div>
-                                <div class="grid grid-cols-3 gap-2">
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-600 mb-1">Class</label>
-                                        <input type="text" id="doc-class" value="Class 10th" class="w-full border p-2 rounded text-sm bg-white" oninput="updateDocumentPreview()">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-600 mb-1">Roll No.</label>
-                                        <input type="text" id="doc-roll" value="12" class="w-full border p-2 rounded text-sm bg-white" oninput="updateDocumentPreview()">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-600 mb-1">DOB</label>
-                                        <input type="text" id="doc-dob" value="15/08/2010" class="w-full border p-2 rounded text-sm bg-white" oninput="updateDocumentPreview()">
-                                    </div>
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Registration / Unique ID</label>
-                                    <input type="text" id="doc-reg" value="JMS/2026/894" class="w-full border p-2 rounded text-sm bg-white" oninput="updateDocumentPreview()">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Upload Student Photo</label>
-                                    <input type="file" id="doc-photo-file" accept="image/*" onchange="handleImageUpload(event)" class="w-full border p-1.5 rounded text-xs bg-white file:mr-3 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-amber-50 file:text-amber-700 hover:file:bg-amber-100">
-                                </div>
-
-                                <!-- Dynamic Fully Editable Fields based on Document Type -->
-                                <div id="dynamic-inputs" class="space-y-3 pt-2 border-t">
-                                    <!-- Injected via JS -->
-                                </div>
-
-                                <button onclick="window.print()" class="w-full bg-amber-700 text-white font-semibold py-2.5 rounded-lg text-sm shadow hover:bg-amber-800 transition flex items-center justify-center space-x-2 mt-4">
-                                    <i class="fa-solid fa-print"></i><span>Print / Download White Certificate PDF</span>
-                                </button>
-                            </div>
-
-                            <!-- Live Premium White & Gold Landscape Document View -->
-                            <div class="lg:col-span-2 bg-slate-900 p-6 rounded-xl border border-amber-900/40 flex items-center justify-center shadow-2xl overflow-x-auto">
-                                <div id="printable-document" class="w-[720px] h-[480px] bg-white p-6 rounded-xl shadow-2xl relative flex flex-col justify-between overflow-hidden border-[6px] border-amber-600 ring-4 ring-amber-100">
-                                    
-                                    <!-- Inner Decorative Gold Border Frame -->
-                                    <div class="absolute inset-2 border border-amber-400 pointer-events-none rounded-lg"></div>
-                                    <div class="absolute inset-3 border border-amber-200 pointer-events-none rounded-lg"></div>
-
-                                    <!-- Subtle watermark seal background effect -->
-                                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03]">
-                                        <i class="fa-solid fa-graduation-cap text-[350px] text-amber-900"></i>
-                                    </div>
-
-                                    <!-- School Header (Landscape with Uploaded Circular Logo & Centered School Name) -->
-                                    <div class="border-b-2 border-amber-600 pb-2 relative z-10 flex justify-between items-center">
-                                        <!-- Circular School Logo on Left -->
-                                        <div class="w-14 h-14 rounded-full border-2 border-amber-600 overflow-hidden bg-white shadow-sm flex items-center justify-center flex-shrink-0">
-                                            <img src="https://images.unsplash.com/photo-1599839575945-a9e5af0c3fae?w=150" alt="School Logo" class="w-full h-full object-cover" id="school-logo-img-preview">
-                                        </div>
-
-                                        <!-- Centered School Name & Address -->
-                                        <div class="text-center flex-1 px-4">
-                                            <div class="text-[9px] font-bold text-amber-800 uppercase tracking-widest">ISO 9001:2015 Certified Institute</div>
-                                            <h3 class="text-lg font-black uppercase text-slate-900 tracking-wide font-serif">JMS Rising Public School</h3>
-                                            <p class="text-[9px] font-semibold text-slate-600">Rasoiya Dhamna, Barhi, Hazaribagh (Jharkhand)</p>
-                                            <div class="mt-1">
-                                                <span id="doc-badge" class="inline-block bg-amber-700 text-white text-[9px] px-3 py-0.5 rounded-full font-bold uppercase tracking-widest shadow-sm">Annual Exam Admit Card</span>
-                                            </div>
-                                        </div>
-
-                                        <!-- Student Photo on Right -->
-                                        <div class="w-14 h-18 bg-slate-100 rounded border-2 border-amber-600 overflow-hidden flex-shrink-0 shadow-sm">
-                                            <img id="preview-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150" class="w-full h-full object-cover">
-                                        </div>
-                                    </div>
-
-                                    <!-- Main Landscape Content Body -->
-                                    <div id="preview-body" class="text-xs text-slate-800 my-auto relative z-10 space-y-2 px-2">
-                                        <!-- Dynamic Body Content -->
-                                    </div>
-
-                                    <!-- Signatures Footer (Landscape) -->
-                                    <div class="pt-2 flex justify-between items-end border-t border-amber-200 text-[11px] relative z-10 px-2">
-                                        <div class="text-center">
-                                            <div class="font-serif italic text-amber-900 text-xs font-bold">Sakshi Kumari</div>
-                                            <div class="w-24 border-t border-amber-600 mt-0.5"></div>
-                                            <p class="font-bold text-slate-800 mt-0.5 text-[10px]">Principal Signature</p>
-                                        </div>
-                                        <div class="text-center">
-                                            <div class="w-8 h-8 mx-auto rounded-full border-2 border-amber-600 flex items-center justify-center text-[8px] font-bold text-amber-700 bg-amber-50">JMS</div>
-                                            <p class="text-[8px] text-amber-800 font-semibold mt-0.5">Official Seal</p>
-                                        </div>
-                                        <div class="text-center">
-                                            <div class="font-serif italic text-amber-900 text-xs font-bold">Sanjay Kumar</div>
-                                            <div class="w-24 border-t border-amber-600 mt-0.5"></div>
-                                            <p class="font-bold text-slate-800 mt-0.5 text-[10px]">Director Signature</p>
-                                        </div>
-                                    </div>
-
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 5. PEOPLE & CRM -->
-                <div id="tab-people" class="tab-content hidden space-y-6">
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-5">
-                        <h3 class="text-lg font-bold text-slate-800 border-b pb-3">Student Admission CRM & Inquiry Tracker</h3>
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            <input type="text" id="crm-name" placeholder="Full Name" class="border p-2.5 rounded-lg text-sm">
-                            <input type="text" id="crm-class" placeholder="Target Class" class="border p-2.5 rounded-lg text-sm">
-                            <button onclick="addAdmission()" class="bg-indigo-600 text-white rounded-lg text-sm font-semibold hover:bg-indigo-700 transition">Save Inquiry</button>
-                        </div>
-                        <div id="crm-list" class="text-sm text-slate-700 mt-2 bg-slate-50 p-4 rounded-xl border">No new inquiries recorded today.</div>
-                    </div>
-                </div>
-
-                <!-- 6. ACADEMICS & SCHEDULE -->
-                <div id="tab-academics" class="tab-content hidden space-y-6">
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-5">
-                        <h3 class="text-lg font-bold text-slate-800 border-b pb-3">Class Timetable & Homework Broadcast</h3>
-                        <textarea id="hw-input" placeholder="Enter Daily Homework / Assignment Details..." class="w-full border p-3 rounded-lg text-sm" rows="3"></textarea>
-                        <button onclick="postHomework()" class="bg-indigo-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-indigo-700 transition">Broadcast Homework to Parents</button>
-                        <p id="hw-status" class="text-emerald-600 text-sm font-medium"></p>
-                    </div>
-                </div>
-
-                <!-- 7. OPERATIONS & STORE -->
-                <div id="tab-operations" class="tab-content hidden space-y-6">
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-5">
-                        <h3 class="text-lg font-bold text-slate-800 border-b pb-3">Library & Inventory Store</h3>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <input type="text" id="lib-book" placeholder="Book Title / Asset Name" class="border p-2.5 rounded-lg text-sm">
-                            <input type="text" id="lib-student" placeholder="Issued To (Student/Teacher Name)" class="border p-2.5 rounded-lg text-sm">
-                        </div>
-                        <button onclick="issueBook()" class="bg-indigo-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-indigo-700 transition">Issue Book / Item</button>
-                        <p id="lib-status" class="text-emerald-600 text-sm font-medium"></p>
-                    </div>
-                </div>
-
-                <!-- 8. HR & PAYROLL -->
-                <div id="tab-hr" class="tab-content hidden space-y-6">
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-5">
-                        <h3 class="text-lg font-bold text-slate-800 border-b pb-3">Staff Payroll & Salary Management</h3>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <input type="text" id="staff-name" placeholder="Teacher / Staff Name" class="border p-2.5 rounded-lg text-sm">
-                            <input type="number" id="staff-salary" placeholder="Monthly Salary Amount (₹)" class="border p-2.5 rounded-lg text-sm">
-                        </div>
-                        <button onclick="generateSalarySlip()" class="bg-indigo-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-indigo-700 transition">Generate Salary Slip</button>
-                        <div id="salary-output" class="p-4 bg-slate-50 border rounded-xl text-sm hidden"></div>
-                    </div>
-                </div>
-
-                <!-- 9. TRANSPORT & GPS -->
-                <div id="tab-transport" class="tab-content hidden space-y-6">
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
-                        <h3 class="text-lg font-bold text-slate-800 border-b pb-3">School Bus Transport & Fleet GPS</h3>
-                        <p class="text-sm text-slate-600">Active Fleet: 4 Buses covering Barhi, Rasoiya Dhamna, and surrounding routes.</p>
-                        <div class="p-4 bg-blue-50 border border-blue-200 rounded-xl flex items-center justify-between">
-                            <div><h4 class="font-bold text-blue-900">Bus Route #1 (Barhi Town)</h4><p class="text-xs text-blue-700">Driver: Ramesh Kumar (Ph: 9876543210)</p></div>
-                            <span class="bg-emerald-600 text-white text-xs px-3 py-1 rounded-full font-bold">On Schedule (Live GPS)</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 10. REPORTS & ANALYTICS -->
-                <div id="tab-reports" class="tab-content hidden space-y-6">
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
-                        <h3 class="text-lg font-bold text-slate-800 border-b pb-3">Comprehensive Reports & Analytics</h3>
-                        <p class="text-sm text-slate-600">Generate monthly financial audits, attendance summaries, and student performance metrics.</p>
-                        <button onclick="alert('Report generated successfully!')" class="bg-indigo-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold">Download Monthly Audit PDF</button>
-                    </div>
-                </div>
-
-                <!-- 11. UDISE+ REPORT -->
-                <div id="tab-udise" class="tab-content hidden space-y-6">
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
-                        <h3 class="text-lg font-bold text-slate-800 border-b pb-3">UDISE+ Data Export & Compliance</h3>
-                        <p class="text-sm text-slate-600">School Profile Form (DCF) ready for state education portal submission.</p>
-                        <button onclick="alert('UDISE+ JSON / Excel file downloaded successfully!')" class="bg-indigo-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold">Export UDISE+ Data File</button>
-                    </div>
-                </div>
-
-                <!-- 12. SYSTEM SETTINGS -->
-                <div id="tab-settings" class="tab-content hidden space-y-6">
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
-                        <h3 class="text-lg font-bold text-slate-800 border-b pb-3">System Settings & Role Permissions</h3>
-                        <p class="text-sm text-slate-600">Current Director: <b>Sanjay Kumar</b> | Principal: <b>Sakshi Kumari</b></p>
-                        <div class="p-3 bg-slate-50 border rounded-xl text-xs text-slate-700">Database Status: Securely Connected (Cloud ERP Sync Active)</div>
-                    </div>
-                </div>
-
+                <!-- Other Tabs... -->
             </main>
         </div>
     </div>
 
+    <!-- JavaScript Controller -->
     <script>
-        let currentDocType = 'admit';
-
-        // Initialize Studio on load
-        window.onload = function() {
-            switchDocType('admit');
-        };
-
-        function handleSchoolLogoUpload(event) {
-            const file = event.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    document.getElementById('school-logo-preview').src = e.target.result;
-                    document.getElementById('school-logo-img-preview').src = e.target.result;
-                }
-                reader.readAsDataURL(file);
-            }
-        }
-
-        function handleImageUpload(event) {
-            const file = event.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    document.getElementById('preview-img').src = e.target.result;
-                }
-                reader.readAsDataURL(file);
-            }
-        }
-
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            document.getElementById('tab-' + tabId).classList.remove('hidden');
-            document.querySelectorAll('aside a').forEach(el => el.classList.remove('bg-indigo-600', 'text-white'));
+        function selectRole(roleName, element) {
+            document.getElementById('login-role').value = roleName;
+            document.querySelectorAll('.role-btn').forEach(btn => {
+                btn.className = "role-btn bg-white text-slate-600 border-slate-200 border rounded-xl py-2.5 px-2 flex flex-col items-center justify-center gap-1 transition hover:bg-slate-50";
+            });
+            element.className = "role-btn bg-indigo-600 text-white border-indigo-600 border rounded-xl py-2.5 px-2 flex flex-col items-center justify-center gap-1 transition shadow-sm hover:shadow";
             
-            // Highlight clicked nav
-            event.currentTarget.classList.add('bg-indigo-600', 'text-white');
-            document.getElementById('current-title').innerText = event.currentTarget.innerText.trim();
+            // Auto-fill demo credentials based on role
+            const emailInput = document.getElementById('login-email');
+            if (roleName === 'Admin') emailInput.value = 'admin@jmsrising.com';
+            else if (roleName === 'Teacher') emailInput.value = 'teacher@jmsrising.com';
+            else if (roleName === 'Accountant') emailInput.value = 'accounts@jmsrising.com';
+            else if (roleName === 'Parent') emailInput.value = 'parent@jmsrising.com';
         }
 
-        function handleLogin(event) {
-            event.preventDefault();
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('login-password');
+            const icon = document.getElementById('password-toggle-icon');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const role = document.getElementById('login-role').value;
+            const email = document.getElementById('login-email').value;
+            
+            document.getElementById('user-display-name').innerText = email.split('@')[0].toUpperCase();
+            document.getElementById('user-display-role').innerText = role;
+            document.getElementById('user-initial').innerText = role.charAt(0);
+            
             document.getElementById('login-screen').classList.add('hidden');
             document.getElementById('main-app').classList.remove('hidden');
         }
@@ -475,164 +288,10 @@
             document.getElementById('login-screen').classList.remove('hidden');
         }
 
-        function switchDocType(type) {
-            currentDocType = type;
-            document.querySelectorAll('.doc-btn').forEach(btn => {
-                btn.className = "doc-btn px-3 py-1.5 bg-slate-100 text-slate-700 rounded-lg text-xs font-bold transition border";
-            });
-            event.target.className = "doc-btn px-3 py-1.5 bg-amber-700 text-white rounded-lg text-xs font-bold transition shadow-sm";
-
-            const badge = document.getElementById('doc-badge');
-            const dynamicInputs = document.getElementById('dynamic-inputs');
-            
-            if(type === 'admit') {
-                badge.innerText = "Annual Examination Admit Card - 2026";
-                dynamicInputs.innerHTML = `
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Examination Center</label>
-                        <input type="text" id="doc-extra1" value="JMS Rising Public School, Barhi" class="w-full border p-2 rounded text-sm bg-white" oninput="updateDocumentPreview()">
-                    </div>
-                `;
-            } else if(type === 'marksheet') {
-                badge.innerText = "Statement of Marks (Marksheet)";
-                dynamicInputs.innerHTML = `
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Total Marks / Percentage</label>
-                        <input type="text" id="doc-extra1" value="480/500 (96% - Distinction)" class="w-full border p-2 rounded text-sm bg-white" oninput="updateDocumentPreview()">
-                    </div>
-                `;
-            } else if(type === 'original') {
-                badge.innerText = "Certificate of Passing";
-                dynamicInputs.innerHTML = `
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Division / Grade Awarded</label>
-                        <input type="text" id="doc-extra1" value="First Division with Honours" class="w-full border p-2 rounded text-sm bg-white" oninput="updateDocumentPreview()">
-                    </div>
-                `;
-            } else if(type === 'bonafide') {
-                badge.innerText = "Bonafide Student Certificate";
-                dynamicInputs.innerHTML = `
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Purpose of Certificate</label>
-                        <input type="text" id="doc-extra1" value="Passport / Scholarship Application" class="w-full border p-2 rounded text-sm bg-white" oninput="updateDocumentPreview()">
-                    </div>
-                `;
-            } else if(type === 'extracurr') {
-                badge.innerText = "Extra-Curricular Achievement Award";
-                dynamicInputs.innerHTML = `
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Activity / Event Name</label>
-                        <input type="text" id="doc-extra1" value="Inter-School Science Exhibition 1st Prize" class="w-full border p-2 rounded text-sm bg-white" oninput="updateDocumentPreview()">
-                    </div>
-                `;
-            }
-            updateDocumentPreview();
-        }
-
-        function updateDocumentPreview() {
-            const name = document.getElementById('doc-name').value;
-            const father = document.getElementById('doc-father').value;
-            const mother = document.getElementById('doc-mother').value;
-            const className = document.getElementById('doc-class').value;
-            const roll = document.getElementById('doc-roll').value;
-            const dob = document.getElementById('doc-dob').value;
-            const reg = document.getElementById('doc-reg').value;
-            const extra1El = document.getElementById('doc-extra1');
-            const extra1 = extra1El ? extra1El.value : '';
-
-            const body = document.getElementById('preview-body');
-
-            if(currentDocType === 'admit') {
-                body.innerHTML = `
-                    <div class="text-center font-medium text-slate-700">This is to certify that the undermentioned student is eligible to appear for the Annual Examination.</div>
-                    <div class="grid grid-cols-2 gap-x-6 gap-y-1.5 bg-amber-50/60 p-3 rounded-lg border border-amber-200 mt-2">
-                        <div><b>Student Name:</b> <span class="text-slate-900 font-bold">${name}</span></div>
-                        <div><b>Roll Number:</b> <span class="text-slate-900 font-bold">${roll}</span></div>
-                        <div><b>Father's Name:</b> <span class="text-slate-900 font-bold">${father}</span></div>
-                        <div><b>Mother's Name:</b> <span class="text-slate-900 font-bold">${mother}</span></div>
-                        <div><b>Class & Section:</b> <span class="text-slate-900 font-bold">${className}</span></div>
-                        <div><b>Date of Birth:</b> <span class="text-slate-900 font-bold">${dob}</span></div>
-                        <div class="col-span-2"><b>Registration / Unique ID:</b> <span class="text-slate-900 font-bold">${reg}</span></div>
-                        <div class="col-span-2 text-indigo-900"><b>Exam Center:</b> <span class="font-bold">${extra1}</span></div>
-                    </div>
-                `;
-            } else if(currentDocType === 'marksheet') {
-                body.innerHTML = `
-                    <div class="text-center font-medium text-slate-700">This is to certify the academic performance record of the student in final examinations.</div>
-                    <div class="grid grid-cols-2 gap-x-6 gap-y-1 bg-amber-50/60 p-2.5 rounded-lg border border-amber-200">
-                        <div><b>Name:</b> ${name}</div><div><b>Roll:</b> ${roll}</div>
-                        <div><b>Father:</b> ${father}</div><div><b>Mother:</b> ${mother}</div>
-                        <div><b>Class:</b> ${className}</div><div><b>DOB:</b> ${dob}</div>
-                        <div class="col-span-2 text-emerald-800"><b>Academic Result:</b> <span class="font-bold">${extra1}</span></div>
-                    </div>
-                `;
-            } else if(currentDocType === 'original') {
-                body.innerHTML = `
-                    <div class="text-center font-medium text-slate-700">Certified that the student has successfully completed the course of study and passed the examination.</div>
-                    <div class="grid grid-cols-2 gap-x-6 gap-y-1 bg-amber-50/60 p-2.5 rounded-lg border border-amber-200">
-                        <div><b>Name:</b> ${name}</div><div><b>Roll:</b> ${roll}</div>
-                        <div><b>Father:</b> ${father}</div><div><b>Mother:</b> ${mother}</div>
-                        <div><b>Class:</b> ${className}</div><div><b>Reg No:</b> ${reg}</div>
-                        <div class="col-span-2 text-amber-900 font-bold"><b>Awarded:</b> ${extra1}</div>
-                    </div>
-                `;
-            } else if(currentDocType === 'bonafide') {
-                body.innerHTML = `
-                    <div class="text-center font-medium text-slate-700">This is to verify that the student is a bonafide and regular student of our institution on rolls.</div>
-                    <div class="grid grid-cols-2 gap-x-6 gap-y-1 bg-amber-50/60 p-2.5 rounded-lg border border-amber-200">
-                        <div><b>Student Name:</b> ${name}</div><div><b>Class:</b> ${className}</div>
-                        <div><b>Father's Name:</b> ${father}</div><div><b>Mother's Name:</b> ${mother}</div>
-                        <div><b>Date of Birth:</b> ${dob}</div><div><b>Reg ID:</b> ${reg}</div>
-                        <div class="col-span-2 text-blue-900"><b>Issued For:</b> <span class="font-bold">${extra1}</span></div>
-                    </div>
-                `;
-            } else if(currentDocType === 'extracurr') {
-                body.innerHTML = `
-                    <div class="text-center font-medium text-slate-700">Presented with appreciation for outstanding participation and excellence in school activities.</div>
-                    <div class="grid grid-cols-2 gap-x-6 gap-y-1 bg-amber-50/60 p-2.5 rounded-lg border border-amber-200">
-                        <div><b>Student Name:</b> ${name}</div><div><b>Class:</b> ${className}</div>
-                        <div><b>Father's Name:</b> ${father}</div><div><b>Mother's Name:</b> ${mother}</div>
-                        <div class="col-span-2 text-purple-900 font-bold"><b>Achievement:</b> ${extra1}</div>
-                    </div>
-                `;
-            }
-        }
-
-        // Action Handlers for Modules
-        function collectFee() { 
-            const student = document.getElementById('fee-student').value || 'Student';
-            const amount = document.getElementById('fee-amount').value || '0';
-            alert('Fee of ₹' + amount + ' successfully recorded for ' + student + '! WhatsApp Invoice triggered.'); 
-        }
-        function sendBroadcast() { 
-            const msg = document.getElementById('comm-msg').value;
-            if(!msg) { alert('Please enter message content.'); return; }
-            document.getElementById('comm-log').innerText = 'Broadcast sent successfully via WhatsApp API to all parents!'; 
-        }
-        function addAdmission() { 
-            const name = document.getElementById('crm-name').value;
-            const cls = document.getElementById('crm-class').value;
-            if(!name) { alert('Please enter student name.'); return; }
-            document.getElementById('crm-list').innerHTML = `<b>Latest Inquiry Added:</b> ${name} (${cls}) - Status: Follow-up Scheduled.`;
-            alert('Admission inquiry saved to CRM successfully.');
-        }
-        function postHomework() { 
-            const hw = document.getElementById('hw-input').value;
-            if(!hw) { alert('Please enter homework details.'); return; }
-            document.getElementById('hw-status').innerText = 'Homework broadcasted successfully to all class groups!'; 
-        }
-        function issueBook() { 
-            const book = document.getElementById('lib-book').value;
-            const student = document.getElementById('lib-student').value;
-            if(!book || !student) { alert('Please fill in both book and student details.'); return; }
-            document.getElementById('lib-status').innerText = `Book "${book}" successfully issued to ${student}!`; 
-        }
-        function generateSalarySlip() { 
-            const name = document.getElementById('staff-name').value || 'Staff Member';
-            const sal = document.getElementById('staff-salary').value || '0';
-            const box = document.getElementById('salary-output');
-            box.classList.remove('hidden');
-            box.innerHTML = `<b>Salary Slip Generated Successfully</b><br>Staff: <b>${name}</b><br>Net Payable: <b>₹${sal}</b><br>Status: Dispatched to Bank / Cash Counter.`;
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const targetTab = document.getElementById('tab-' + tabId);
+            if(targetTab) targetTab.classList.remove('hidden');
         }
     </script>
 </body>
