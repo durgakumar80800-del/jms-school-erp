@@ -2,53 +2,409 @@
 <?php
 session_start();
 
-// Check user login
-if (isset($_SESSION['user_id'])) {
-    header("Location: dashboard.php");
+/* DATABASE CONNECTION */
+
+$host = "localhost";
+$dbname = "school_management";
+$dbuser = "root";
+$dbpass = "";
+
+try {
+    $pdo = new PDO(
+        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
+        $dbuser,
+        $dbpass,
+        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
+    );
+} catch (PDOException $e) {
+    die("Database connection failed.");
+}
+
+/* LOGIN SYSTEM */
+
+if (isset($_POST['login'])) {
+
+    $username = trim($_POST['username'] ?? '');
+    $password = $_POST['password'] ?? '';
+
+    $stmt = $pdo->prepare(
+        "SELECT * FROM users WHERE username=? AND status='active' LIMIT 1"
+    );
+    $stmt->execute([$username]);
+
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if ($user && password_verify($password, $user['password'])) {
+
+        session_regenerate_id(true);
+
+        $_SESSION['user_id'] = $user['id'];
+        $_SESSION['username'] = $user['username'];
+        $_SESSION['role'] = $user['role'];
+
+        header("Location: index.php");
+        exit;
+
+    } else {
+        $error = "Invalid Username or Password";
+    }
+}
+
+/* LOGOUT */
+
+if (isset($_GET['logout'])) {
+
+    $_SESSION = [];
+    session_destroy();
+
+    header("Location: index.php");
     exit;
 }
 
-// If not logged in
-header("Location: login.php");
-exit;
+/* LOGIN CHECK */
+
+$loggedIn = isset($_SESSION['user_id']);
+
+/* MODULE NAVIGATION */
+
+$modules = [
+    "dashboard" => "Dashboard",
+    "admission" => "Admission",
+    "students" => "Student Records",
+    "certificate" => "Certificate",
+    "result" => "Result",
+    "attendance" => "Attendance",
+    "fees" => "Fee Management",
+    "teachers" => "Teachers",
+    "staff" => "Staff",
+    "reports" => "Reports"
+];
+
+$page = $_GET['page'] ?? 'dashboard';
+
+if (!array_key_exists($page, $modules)) {
+    $page = 'dashboard';
+}
+
+/* ROLE PERMISSIONS */
+
+$allowedPages = [
+    'admin' => array_keys($modules),
+    'teacher' => ['dashboard', 'students', 'result', 'attendance', 'certificate'],
+    'accountant' => ['dashboard', 'students', 'fees', 'reports'],
+    'staff' => ['dashboard', 'students', 'attendance']
+];
+
+if ($loggedIn) {
+    $role = $_SESSION['role'];
+
+    if (!in_array($page, $allowedPages[$role] ?? [], true)) {
+        $page = 'dashboard';
+    }
+}
+
+function e($value) {
+    return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
+}
 ?>
+
+<?php if (!$loggedIn): ?>
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>School Management - Login</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School Management Login</title>
+<style>
+body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#102b50,#2876b9);
+    min-height:100vh;
+    display:grid;
+    place-items:center;
+}
+.login {
+    background:white;
+    width:320px;
+    max-width:85%;
+    padding:35px;
+    border-radius:15px;
+}
+h2 {color:#17365d;text-align:center;}
+input {
+    width:100%;
+    padding:13px;
+    margin:10px 0;
+    border:1px solid #ddd;
+    border-radius:7px;
+    box-sizing:border-box;
+}
+button {
+    width:100%;
+    padding:13px;
+    background:#17365d;
+    color:white;
+    border:0;
+    border-radius:7px;
+    cursor:pointer;
+}
+.error {color:red;text-align:center;}
+</style>
 </head>
-<body class="login-body">
+<body>
 
-<div class="login-container">
-
-    <div class="login-logo">S</div>
-
+<div class="login">
     <h2>School Management</h2>
-    <p class="subtitle">Welcome Back! Please Login</p>
+    <p style="text-align:center;color:#777">Admin Login Portal</p>
 
-    <form action="login_process.php" method="POST">
+    <?php if (!empty($error)): ?>
+        <p class="error"><?= e($error) ?></p>
+    <?php endif; ?>
 
-        <label>Username</label>
+    <form method="POST">
         <input type="text" name="username"
-               placeholder="Enter Username" required>
+               placeholder="Username" required>
 
-        <label>Password</label>
         <input type="password" name="password"
-               placeholder="Enter Password" required>
+               placeholder="Password" required>
 
-        <button type="submit">Login</button>
-
+        <button type="submit" name="login">LOGIN</button>
     </form>
-
-    <p class="footer-text">
-        School Management System
-    </p>
-
 </div>
 
 </body>
 </html>
+
+<?php else: ?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School Management Dashboard</title>
+
+<style>
+* {
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+body {
+    margin:0;
+    background:#f1f5f9;
+    color:#1e293b;
+}
+.sidebar {
+    position:fixed;
+    width:245px;
+    height:100vh;
+    background:#17365d;
+    padding:22px 14px;
+    overflow-y:auto;
+}
+.sidebar h2 {
+    color:white;
+    text-align:center;
+    margin-bottom:25px;
+}
+.sidebar a {
+    display:block;
+    padding:13px;
+    color:#e2e8f0;
+    text-decoration:none;
+    border-radius:7px;
+    margin-bottom:6px;
+}
+.sidebar a:hover,
+.sidebar a.active {
+    background:#2876b9;
+    color:white;
+}
+.main {
+    margin-left:245px;
+    padding:25px;
+}
+.header {
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+.header a {
+    color:#dc2626;
+    text-decoration:none;
+}
+.cards {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:18px;
+    margin-top:25px;
+}
+.card {
+    background:white;
+    padding:23px;
+    border-radius:12px;
+    box-shadow:0 3px 12px #0000000d;
+}
+.card h3 {
+    color:#17365d;
+}
+.content {
+    margin-top:25px;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    overflow-x:auto;
+}
+.content input,
+.content select {
+    width:100%;
+    padding:12px;
+    margin:8px 0 15px;
+    border:1px solid #ddd;
+    border-radius:6px;
+}
+.content button {
+    padding:12px 20px;
+    background:#17365d;
+    color:white;
+    border:0;
+    border-radius:6px;
+    cursor:pointer;
+}
+table {
+    width:100%;
+    border-collapse:collapse;
+}
+td,th {
+    border-bottom:1px solid #ddd;
+    padding:12px;
+    text-align:left;
+}
+@media(max-width:700px) {
+    .sidebar {
+        position:relative;
+        width:100%;
+        height:auto;
+    }
+    .main {
+        margin-left:0;
+        padding:15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <h2>SCHOOL ERP</h2>
+
+    <?php foreach ($modules as $key => $name): ?>
+        <?php if (in_array($key, $allowedPages[$_SESSION['role']] ?? [], true)): ?>
+        <a class="<?= $page === $key ? 'active' : '' ?>"
+           href="?page=<?= e($key) ?>">
+           <?= e($name) ?>
+        </a>
+        <?php endif; ?>
+    <?php endforeach; ?>
+
+    <a href="?logout=1">Logout</a>
+</aside>
+
+<main class="main">
+
+    <header class="header">
+        <h2><?= e($modules[$page]) ?></h2>
+        <span>Welcome, <?= e($_SESSION['username']) ?></span>
+    </header>
+
+    <?php if ($page === 'dashboard'): ?>
+
+        <div class="cards">
+            <?php foreach ([
+                'Admission',
+                'Student Records',
+                'Certificates',
+                'Results',
+                'Attendance',
+                'Fee Management'
+            ] as $item): ?>
+                <div class="card">
+                    <h3><?= e($item) ?></h3>
+                    <p>School Management Module</p>
+                </div>
+            <?php endforeach; ?>
+        </div>
+
+    <?php elseif ($page === 'admission'): ?>
+
+        <div class="content">
+            <h2>New Student Admission</h2>
+            <p>Admission form will be connected to the database in the next development stage.</p>
+            <form>
+                <label>Student Name</label>
+                <input type="text" placeholder="Student Name">
+
+                <label>Father Name</label>
+                <input type="text" placeholder="Father Name">
+
+                <label>Class</label>
+                <select>
+                    <option>Select Class</option>
+                    <?php for ($i=1; $i<=12; $i++): ?>
+                    <option>Class <?= $i ?></option>
+                    <?php endfor; ?>
+                </select>
+
+                <label>Date of Birth</label>
+                <input type="date">
+
+                <label>Mobile Number</label>
+                <input type="tel" placeholder="Mobile Number">
+
+                <button type="button">Admission Form Preview</button>
+            </form>
+        </div>
+
+    <?php else: ?>
+
+        <div class="content">
+            <h2><?= e($modules[$page]) ?></h2>
+
+            <?php
+            $descriptions = [
+                'students' => 'Student records and search',
+                'certificate' => 'Bonafide, Character, Transfer, Study and Migration Certificates',
+                'result' => 'Examination marks and marksheet management',
+                'attendance' => 'Daily student attendance',
+                'fees' => 'Fee collection and pending fee management',
+                'teachers' => 'Teacher information management',
+                'staff' => 'School staff management',
+                'reports' => 'School reports and summaries'
+            ];
+            ?>
+
+            <p>
+                <?= e($descriptions[$page] ?? 'Management module') ?>
+            </p>
+
+            <p style="color:#777;margin-top:15px">
+                Database functionality for this module will be added in its next development stage.
+            </p>
+        </div>
+
+    <?php endif; ?>
+
+</main>
+
+</body>
+</html>
+
+<?php endif; ?>
